@@ -1,0 +1,65 @@
+# p2ai_config.py.template
+# Project2AI Configuration File
+
+# --- Encoding Settings ---
+# Source file encoding. If not specified, we will attempt to auto-detect.
+# Common values: 'utf-8', 'ms932' (Shift-JIS), 'gbk', 'euc-jp', etc.
+# Set to None or empty string to enable automatic detection (requires chardet if installed).
+SOURCE_ENCODING = 'ms932'
+
+# Configure the directories or files you want to ignore (supports wildcards)
+IGNORE_PATTERNS = [
+    '.git', '.svn', '.hg',
+    'node_modules', 'bower_components', 'vendor', '.venv', 'env',
+    'dist', 'build', 'out', '.next', '.nuxt', '.cache', '__pycache__',
+    '.vscode', '.idea', '.DS_Store', 'Thumbs.db',
+    'package-lock.json', 'yarn.lock', 'pnpm-lock.yaml', '*.log', 'README.md', 'LICENSE'
+]
+
+# --- Output Settings ---
+# Controls what gets generated. Available numeric options:
+# 1 = map_only      : Generates ONLY the separate project map text file.
+# 2 = source_only   : Generates ONLY the compressed source code file (no map).
+# 3 = full          : Generates a single file containing BOTH map and source code.
+OUTPUT_MODE = 2   # Default to source_only (just content, no map)
+
+# --- Target Paths ---
+# List of paths (relative to project root) to include in the output.
+# Can be directories, specific files, or wildcard patterns (e.g., 'src/*.py').
+# If empty, all files are included.
+TARGET_PATH = []   # e.g., ["compressor", "main.py", "src/utils/*.js"]
+
+# --- Compression Strategy Settings ---
+
+# ==============================================================================
+# COMPRESSION CONFIGURATION
+# ==============================================================================
+# Compression modes:
+# 1 = Lossless (Safe whitespace and layout minification)
+# 2 = Lossy (Strips comments, boilerplates, syntactic sugars, etc.)
+# 3 = Aggressive (Removes class/function implementations, leaves skeletons only)
+COMPRESSION_MODE = 2  # Default to Level 2: Lossy compression
+
+# Whether to strip out all inline SVG path data to save tokens
+COMPRESS_SVG = True
+
+# Whether to remove code comments (True to strip them, False to keep them)
+REMOVE_COMMENTS = False
+
+# Whether to strip trivial getter/setter methods that simply return/assign
+# a matching backing field (e.g. `get x() { return this._x; }`).
+# Only applies to JS/TS compression (lossy and above).
+STRIP_GETTER_SETTER = True
+
+# Only relevant when COMPRESSION_MODE = 3 (aggressive). Aggressive mode may
+# apply different techniques per language/file in the future; "skeleton"
+# (stripping function bodies down to just their signature, e.g. so an AI can
+# see the shape of the code without the implementation) is one such
+# technique. This setting controls WHICH files get the skeleton treatment
+# specifically when aggressive mode is active - it does NOT change
+# COMPRESSION_MODE itself, and has no effect at all under mode 1 or 2.
+# Each entry can be a folder name/prefix (relative to the project root,
+# e.g. 'compressor' or 'src/utils'), a specific relative file path
+# (e.g. 'src/big_file.py'), or a wildcard pattern (e.g. '*.generated.ts').
+# Leave empty ([]) to apply skeleton to every file under aggressive mode.
+SKELETON_ONLY_PATHS = []

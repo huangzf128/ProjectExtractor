@@ -1,0 +1,24 @@
+# --- Python Cache and Temporary Files ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# --- Local Configuration (Keep local settings safe from being pushed) ---
+# We only track p2ai_config.py.template, but ignore the active p2ai_config.py
+p2ai_config.py
+
+# --- Generated Context and Package Outputs ---
+# Prevents giant bundled context files from being uploaded to GitHub
+*_context.txt
+Project2AI.txt
+*.log
+
+# --- IDE and Editor Settings ---
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
